@@ -92,25 +92,30 @@ class _MainNavigationState extends State<MainNavigation> {
         onDestinationSelected: (i) => setState(() => _currentIndex = i),
         destinations: const [
           NavigationDestination(
-              icon: Icon(Icons.dashboard_outlined),
-              selectedIcon: Icon(Icons.dashboard),
-              label: 'Tableau'),
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Tableau',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.settings_outlined),
-              selectedIcon: Icon(Icons.settings),
-              label: 'Moteur'),
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings),
+            label: 'Moteur',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.schedule_outlined),
-              selectedIcon: Icon(Icons.schedule),
-              label: 'Planning'),
+            icon: Icon(Icons.schedule_outlined),
+            selectedIcon: Icon(Icons.schedule),
+            label: 'Planning',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.pets_outlined),
-              selectedIcon: Icon(Icons.pets),
-              label: 'Profils'),
+            icon: Icon(Icons.pets_outlined),
+            selectedIcon: Icon(Icons.pets),
+            label: 'Profils',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.history_outlined),
-              selectedIcon: Icon(Icons.history),
-              label: 'Historique'),
+            icon: Icon(Icons.history_outlined),
+            selectedIcon: Icon(Icons.history),
+            label: 'Historique',
+          ),
         ],
       ),
     );
@@ -150,21 +155,28 @@ Widget _glassTile({
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title,
-                  style: const TextStyle(
-                      color: Colors.white54,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500)),
+              Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white54,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(value,
-                  style: TextStyle(
-                      color: valueColor ?? Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold)),
+              Text(
+                value,
+                style: TextStyle(
+                  color: valueColor ?? Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               if (subtitle != null)
-                Text(subtitle,
-                    style: const TextStyle(
-                        color: Colors.white38, fontSize: 11)),
+                Text(
+                  subtitle,
+                  style: const TextStyle(color: Colors.white38, fontSize: 11),
+                ),
             ],
           ),
         ),
@@ -201,10 +213,13 @@ class _DashboardScreenState extends State<DashboardScreen>
   void initState() {
     super.initState();
     _pulseCtrl = AnimationController(
-        vsync: this, duration: const Duration(seconds: 1))
-      ..repeat(reverse: true);
-    _pulse = Tween(begin: 0.9, end: 1.1).animate(
-        CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
+      vsync: this,
+      duration: const Duration(seconds: 1),
+    )..repeat(reverse: true);
+    _pulse = Tween(
+      begin: 0.9,
+      end: 1.1,
+    ).animate(CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
     _listen();
   }
 
@@ -279,7 +294,9 @@ class _DashboardScreenState extends State<DashboardScreen>
       nomDuChat = profils[dernierBadge]!;
     } else {
       // Tronquer l'UID prudemment (peut avoir < 4 caractères)
-      final short = dernierBadge.length > 4 ? dernierBadge.substring(0, 4) : dernierBadge;
+      final short = dernierBadge.length > 4
+          ? dernierBadge.substring(0, 4)
+          : dernierBadge;
       nomDuChat = "Inconnu ($short…)";
     }
   }
@@ -288,11 +305,13 @@ class _DashboardScreenState extends State<DashboardScreen>
     if (isDistribuant) return;
     _db.child('mangeoire/commandes/portions').set(portions);
     _db.child('mangeoire/commandes/distribuer').set(true);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: const Color(0xFF00C9A7),
-      content: Text('🍽️ Distribution de $portions portion(s) lancée !'),
-      behavior: SnackBarBehavior.floating,
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: const Color(0xFF00C9A7),
+        content: Text('🍽️ Distribution de $portions portion(s) lancée !'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -307,11 +326,14 @@ class _DashboardScreenState extends State<DashboardScreen>
             pinned: true,
             backgroundColor: const Color(0xFF0F1923),
             flexibleSpace: FlexibleSpaceBar(
-              title: const Text('🐱 Mangeoire Connectée',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16)),
+              title: const Text(
+                '🐱 Mangeoire Connectée',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
               background: Container(
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
@@ -332,17 +354,22 @@ class _DashboardScreenState extends State<DashboardScreen>
                 if (reservoirVide) ...[
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.red.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                          color: Colors.redAccent.withOpacity(0.5)),
+                        color: Colors.redAccent.withOpacity(0.5),
+                      ),
                     ),
                     child: const Row(
                       children: [
-                        Icon(Icons.warning_amber_rounded,
-                            color: Colors.redAccent),
+                        Icon(
+                          Icons.warning_amber_rounded,
+                          color: Colors.redAccent,
+                        ),
                         SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -357,32 +384,33 @@ class _DashboardScreenState extends State<DashboardScreen>
                 ],
 
                 // ── Statut temps réel ──
-                Row(children: [
-                  Expanded(
-                    child: _glassTile(
-                      icon: Icons.inventory_2_outlined,
-                      iconColor: reservoirVide
-                          ? Colors.redAccent
-                          : const Color(0xFF00C9A7),
-                      title: 'Niveau réservoir',
-                      value: '${distance.toStringAsFixed(1)} cm',
-                      subtitle:
-                          reservoirVide ? '⚠️ CRITIQUE' : '✅ OK',
-                      valueColor: reservoirVide
-                          ? Colors.redAccent
-                          : const Color(0xFF00C9A7),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _glassTile(
+                        icon: Icons.inventory_2_outlined,
+                        iconColor: reservoirVide
+                            ? Colors.redAccent
+                            : const Color(0xFF00C9A7),
+                        title: 'Niveau réservoir',
+                        value: '${distance.toStringAsFixed(1)} cm',
+                        subtitle: reservoirVide ? '⚠️ CRITIQUE' : '✅ OK',
+                        valueColor: reservoirVide
+                            ? Colors.redAccent
+                            : const Color(0xFF00C9A7),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _glassTile(
-                      icon: Icons.pets,
-                      iconColor: const Color(0xFFFF6B35),
-                      title: 'Dernier chat',
-                      value: nomDuChat,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _glassTile(
+                        icon: Icons.pets,
+                        iconColor: const Color(0xFFFF6B35),
+                        title: 'Dernier chat',
+                        value: nomDuChat,
+                      ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
 
                 const SizedBox(height: 20),
 
@@ -392,31 +420,40 @@ class _DashboardScreenState extends State<DashboardScreen>
                   decoration: BoxDecoration(
                     color: const Color(0xFF1A2535),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: Colors.white.withOpacity(0.06)),
+                    border: Border.all(color: Colors.white.withOpacity(0.06)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(children: [
-                        Icon(Icons.restaurant,
-                            color: Color(0xFF00C9A7), size: 20),
-                        SizedBox(width: 8),
-                        Text('Nombre de portions',
+                      const Row(
+                        children: [
+                          Icon(
+                            Icons.restaurant,
+                            color: Color(0xFF00C9A7),
+                            size: 20,
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            'Nombre de portions',
                             style: TextStyle(
-                                color: Colors.white70,
-                                fontWeight: FontWeight.w600)),
-                      ]),
+                              color: Colors.white70,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           _portionsBtn(
-                              icon: Icons.remove,
-                              onTap: () {
-                                if (portions > 1)
-                                  setState(() => portions--);
-                              }),
+                            icon: Icons.remove,
+                            onTap: () {
+                              if (portions > 1) {
+                                setState(() => portions--);
+                              }
+                            },
+                          ),
                           const SizedBox(width: 20),
                           Text(
                             '$portions',
@@ -428,11 +465,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                           ),
                           const SizedBox(width: 20),
                           _portionsBtn(
-                              icon: Icons.add,
-                              onTap: () {
-                                if (portions < 10)
-                                  setState(() => portions++);
-                              }),
+                            icon: Icons.add,
+                            onTap: () {
+                              if (portions < 10) {
+                                setState(() => portions++);
+                              }
+                            },
+                          ),
                         ],
                       ),
                       const SizedBox(height: 6),
@@ -440,7 +479,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                         child: Text(
                           '≈ ${(portions * 10)}g de croquettes',
                           style: const TextStyle(
-                              color: Colors.white38, fontSize: 13),
+                            color: Colors.white38,
+                            fontSize: 13,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -484,7 +525,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                               ? [Colors.grey.shade700, Colors.grey.shade600]
                               : [
                                   const Color(0xFF00C9A7),
-                                  const Color(0xFF00A383)
+                                  const Color(0xFF00A383),
                                 ],
                         ),
                         borderRadius: BorderRadius.circular(20),
@@ -492,11 +533,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                             ? []
                             : [
                                 BoxShadow(
-                                  color: const Color(0xFF00C9A7)
-                                      .withOpacity(0.4),
+                                  color: const Color(
+                                    0xFF00C9A7,
+                                  ).withOpacity(0.4),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
-                                )
+                                ),
                               ],
                       ),
                       child: Row(
@@ -507,19 +549,25 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   width: 22,
                                   height: 22,
                                   child: CircularProgressIndicator(
-                                      color: Colors.white,
-                                      strokeWidth: 2.5))
-                              : const Icon(Icons.restaurant,
-                                  color: Colors.white, size: 28),
+                                    color: Colors.white,
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                              : const Icon(
+                                  Icons.restaurant,
+                                  color: Colors.white,
+                                  size: 28,
+                                ),
                           const SizedBox(width: 12),
                           Text(
                             isDistribuant
                                 ? 'Distribution en cours…'
                                 : 'Distribuer maintenant',
                             style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold),
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
@@ -535,8 +583,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
-  Widget _portionsBtn(
-      {required IconData icon, required VoidCallback onTap}) {
+  Widget _portionsBtn({required IconData icon, required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -545,8 +592,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         decoration: BoxDecoration(
           color: const Color(0xFF00C9A7).withOpacity(0.15),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-              color: const Color(0xFF00C9A7).withOpacity(0.3)),
+          border: Border.all(color: const Color(0xFF00C9A7).withOpacity(0.3)),
         ),
         child: Icon(icon, color: const Color(0xFF00C9A7)),
       ),
@@ -578,16 +624,22 @@ class _MoteurScreenState extends State<MoteurScreen> {
     _db.child('mangeoire/etat/distribution_en_cours').onValue.listen((e) {
       if (!mounted) return;
       final val = e.snapshot.value;
-      if (val == null) { setState(() => isOccupe = false); return; }
+      if (val == null) {
+        setState(() => isOccupe = false);
+        return;
+      }
       setState(() {
-        isOccupe = (val is bool) ? val : val.toString() == 'true' || val.toString() == '1';
+        isOccupe = (val is bool)
+            ? val
+            : val.toString() == 'true' || val.toString() == '1';
       });
     }, onError: (_) {});
 
     _db.child('mangeoire/moteur/vitesse').onValue.listen((e) {
       if (!mounted || e.snapshot.value == null) return;
-      setState(() =>
-          vitesse = double.tryParse(e.snapshot.value.toString()) ?? 3000);
+      setState(
+        () => vitesse = double.tryParse(e.snapshot.value.toString()) ?? 3000,
+      );
     }, onError: (_) {});
 
     _db.child('mangeoire/moteur/derniere_reponse').onValue.listen((e) {
@@ -614,11 +666,13 @@ class _MoteurScreenState extends State<MoteurScreen> {
   }
 
   void _feedback(String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: const Color(0xFF1A2535),
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
-      behavior: SnackBarBehavior.floating,
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: const Color(0xFF1A2535),
+        content: Text(msg, style: const TextStyle(color: Colors.white)),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -630,17 +684,19 @@ class _MoteurScreenState extends State<MoteurScreen> {
     String vitesseTxt = vitesse <= 1000
         ? 'Très rapide'
         : vitesse <= 2000
-            ? 'Rapide'
-            : vitesse <= 4000
-                ? 'Normal'
-                : vitesse <= 8000
-                    ? 'Lent'
-                    : 'Très lent';
+        ? 'Rapide'
+        : vitesse <= 4000
+        ? 'Normal'
+        : vitesse <= 8000
+        ? 'Lent'
+        : 'Très lent';
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('⚙️ Contrôle Moteur NEMA 17',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          '⚙️ Contrôle Moteur NEMA 17',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: const Color(0xFF0F1923),
         surfaceTintColor: Colors.transparent,
       ),
@@ -670,15 +726,20 @@ class _MoteurScreenState extends State<MoteurScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(children: [
-                  Icon(Icons.speed, color: Color(0xFF00C9A7), size: 20),
-                  SizedBox(width: 8),
-                  Text('Vitesse du moteur',
+                const Row(
+                  children: [
+                    Icon(Icons.speed, color: Color(0xFF00C9A7), size: 20),
+                    SizedBox(width: 8),
+                    Text(
+                      'Vitesse du moteur',
                       style: TextStyle(
-                          color: Colors.white70,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15)),
-                ]),
+                        color: Colors.white70,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 6),
                 const Text(
                   'Un pas = délai entre chaque impulsion (µs).\nPlus le chiffre est petit, plus c\'est rapide.',
@@ -688,24 +749,32 @@ class _MoteurScreenState extends State<MoteurScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${vitesse.round()} µs',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold)),
+                    Text(
+                      '${vitesse.round()} µs',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: color.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text(vitesseTxt,
-                          style: TextStyle(
-                              color: color,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12)),
-                    )
+                      child: Text(
+                        vitesseTxt,
+                        style: TextStyle(
+                          color: color,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
                 SliderTheme(
@@ -728,12 +797,14 @@ class _MoteurScreenState extends State<MoteurScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: const [
-                    Text('⚡ Rapide',
-                        style: TextStyle(
-                            color: Colors.white38, fontSize: 11)),
-                    Text('🐢 Lent',
-                        style: TextStyle(
-                            color: Colors.white38, fontSize: 11)),
+                    Text(
+                      '⚡ Rapide',
+                      style: TextStyle(color: Colors.white38, fontSize: 11),
+                    ),
+                    Text(
+                      '🐢 Lent',
+                      style: TextStyle(color: Colors.white38, fontSize: 11),
+                    ),
                   ],
                 ),
               ],
@@ -743,32 +814,37 @@ class _MoteurScreenState extends State<MoteurScreen> {
           const SizedBox(height: 20),
 
           // ── Actions ──
-          const Text('   Actions directes',
-              style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500)),
+          const Text(
+            '   Actions directes',
+            style: TextStyle(
+              color: Colors.white54,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
           const SizedBox(height: 10),
 
-          Row(children: [
-            Expanded(
-              child: _actionButton(
-                onTap: isOccupe ? null : _test,
-                icon: Icons.play_circle_outline,
-                label: 'Test\nmoteur',
-                color: color,
+          Row(
+            children: [
+              Expanded(
+                child: _actionButton(
+                  onTap: isOccupe ? null : _test,
+                  icon: Icons.play_circle_outline,
+                  label: 'Test\nmoteur',
+                  color: color,
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _actionButton(
-                onTap: isOccupe ? null : _inverser,
-                icon: Icons.replay,
-                label: 'Inversion\n(déblocage)',
-                color: orange,
+              const SizedBox(width: 12),
+              Expanded(
+                child: _actionButton(
+                  onTap: isOccupe ? null : _inverser,
+                  icon: Icons.replay,
+                  label: 'Inversion\n(déblocage)',
+                  color: orange,
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
 
           const SizedBox(height: 20),
 
@@ -783,14 +859,19 @@ class _MoteurScreenState extends State<MoteurScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(children: [
-                  Icon(Icons.cable, color: Colors.white54, size: 16),
-                  SizedBox(width: 6),
-                  Text('Rappel câblage',
+                const Row(
+                  children: [
+                    Icon(Icons.cable, color: Colors.white54, size: 16),
+                    SizedBox(width: 6),
+                    Text(
+                      'Rappel câblage',
                       style: TextStyle(
-                          color: Colors.white54,
-                          fontWeight: FontWeight.w600)),
-                ]),
+                        color: Colors.white54,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 10),
                 _cableRow('DIR_A', 'Pin 12', 'Sens bobine A'),
                 _cableRow('PWM_A', 'Pin 3', 'Alimentation A'),
@@ -827,22 +908,23 @@ class _MoteurScreenState extends State<MoteurScreen> {
               : color.withOpacity(0.12),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-              color: disabled
-                  ? Colors.white12
-                  : color.withOpacity(0.4)),
+            color: disabled ? Colors.white12 : color.withOpacity(0.4),
+          ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon,
-                color: disabled ? Colors.white24 : color, size: 28),
+            Icon(icon, color: disabled ? Colors.white24 : color, size: 28),
             const SizedBox(height: 6),
-            Text(label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    color: disabled ? Colors.white24 : Colors.white70,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600)),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: disabled ? Colors.white24 : Colors.white70,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),
@@ -852,24 +934,34 @@ class _MoteurScreenState extends State<MoteurScreen> {
   Widget _cableRow(String pin, String wire, String role) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(children: [
-        SizedBox(
+      child: Row(
+        children: [
+          SizedBox(
             width: 56,
-            child: Text(pin,
-                style: const TextStyle(
-                    color: Color(0xFF00C9A7),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12))),
-        SizedBox(
+            child: Text(
+              pin,
+              style: const TextStyle(
+                color: Color(0xFF00C9A7),
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+          ),
+          SizedBox(
             width: 80,
-            child: Text(wire,
-                style: const TextStyle(
-                    color: Colors.white54, fontSize: 12))),
-        Expanded(
-            child: Text(role,
-                style: const TextStyle(
-                    color: Colors.white38, fontSize: 12))),
-      ]),
+            child: Text(
+              wire,
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              role,
+              style: const TextStyle(color: Colors.white38, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -889,8 +981,8 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
   Map<String, String> _profils = {};
 
   // Config fenêtre temporelle
-  bool _fenetreActive  = true;
-  double _fenetreMin   = 5;
+  bool _fenetreActive = true;
+  double _fenetreMin = 5;
 
   @override
   void initState() {
@@ -917,11 +1009,17 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
     _db.child('mangeoire/profils').onValue.listen((e) {
       if (!mounted) return;
       final val = e.snapshot.value;
-      if (val == null) { setState(() => _profils = {}); return; }
+      if (val == null) {
+        setState(() => _profils = {});
+        return;
+      }
       try {
         final data = val as Map<dynamic, dynamic>;
-        setState(() =>
-            _profils = data.map((k, v) => MapEntry(k.toString(), v.toString())));
+        setState(
+          () => _profils = data.map(
+            (k, v) => MapEntry(k.toString(), v.toString()),
+          ),
+        );
       } catch (_) {}
     }, onError: (_) {});
 
@@ -929,18 +1027,24 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
     _db.child('mangeoire/config/fenetre_active').onValue.listen((e) {
       if (!mounted || e.snapshot.value == null) return;
       final val = e.snapshot.value;
-      setState(() => _fenetreActive = (val is bool) ? val : val.toString() == 'true');
+      setState(
+        () => _fenetreActive = (val is bool) ? val : val.toString() == 'true',
+      );
     }, onError: (_) {});
 
     _db.child('mangeoire/config/fenetre_minutes').onValue.listen((e) {
       if (!mounted || e.snapshot.value == null) return;
-      setState(() => _fenetreMin = double.tryParse(e.snapshot.value.toString()) ?? 5);
+      setState(
+        () => _fenetreMin = double.tryParse(e.snapshot.value.toString()) ?? 5,
+      );
     }, onError: (_) {});
   }
 
   Future<void> _ajouterRepas() async {
-    final picked =
-        await showTimePicker(context: context, initialTime: TimeOfDay.now());
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
     if (picked == null || !mounted) return;
     final heure =
         '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
@@ -954,10 +1058,13 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, ss) => AlertDialog(
           backgroundColor: const Color(0xFF1A2535),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text('Repas à $heure 🕐',
-              style: const TextStyle(color: Colors.white)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: Text(
+            'Repas à $heure 🕐',
+            style: const TextStyle(color: Colors.white),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -970,36 +1077,41 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
                   labelStyle: const TextStyle(color: Colors.white54),
                   suffixText: 'g',
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide:
-                        const BorderSide(color: Colors.white24),
+                    borderSide: const BorderSide(color: Colors.white24),
                   ),
                 ),
               ),
               const SizedBox(height: 14),
               DropdownButtonFormField<String>(
-                value: selUid,
+                initialValue: selUid,
                 dropdownColor: const Color(0xFF1A2535),
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   labelText: 'Pour quel chat ?',
                   labelStyle: const TextStyle(color: Colors.white54),
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide:
-                        const BorderSide(color: Colors.white24),
+                    borderSide: const BorderSide(color: Colors.white24),
                   ),
                 ),
                 items: [
                   const DropdownMenuItem(
-                      value: null, child: Text('🐾 Tous les chats')),
-                  ..._profils.entries.map((e) => DropdownMenuItem(
+                    value: null,
+                    child: Text('🐾 Tous les chats'),
+                  ),
+                  ..._profils.entries.map(
+                    (e) => DropdownMenuItem(
                       value: e.key,
-                      child: Text('🐱 ${e.value}'))),
+                      child: Text('🐱 ${e.value}'),
+                    ),
+                  ),
                 ],
                 onChanged: (v) => ss(() {
                   selUid = v;
@@ -1010,20 +1122,22 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Annuler',
-                    style: TextStyle(color: Colors.white38))),
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text(
+                'Annuler',
+                style: TextStyle(color: Colors.white38),
+              ),
+            ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00C9A7),
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10))),
+                backgroundColor: const Color(0xFF00C9A7),
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
               onPressed: () {
-                _db
-                    .child('mangeoire/planification/repas')
-                    .push()
-                    .set({
+                _db.child('mangeoire/planification/repas').push().set({
                   'heure': heure,
                   'quantite': int.tryParse(qCtrl.text) ?? 50,
                   'profilUid': selUid ?? '',
@@ -1031,8 +1145,10 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
                 });
                 Navigator.pop(ctx);
               },
-              child: const Text('Enregistrer',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Enregistrer',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
@@ -1042,23 +1158,26 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final color  = const Color(0xFF00C9A7);
+    final color = const Color(0xFF00C9A7);
     final orange = const Color(0xFFFF6B35);
     final sorted = _repas.entries.toList()
-      ..sort((a, b) => (a.value['heure'] as String)
-          .compareTo(b.value['heure'] as String));
+      ..sort(
+        (a, b) =>
+            (a.value['heure'] as String).compareTo(b.value['heure'] as String),
+      );
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('📅 Planification des repas',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          '📅 Planification des repas',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: const Color(0xFF0F1923),
         surfaceTintColor: Colors.transparent,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-
           // ───────────────────────────────────────────────
           // PANNEAU : MODE BADGE (fenêtre ou libre)
           // ───────────────────────────────────────────────
@@ -1076,26 +1195,35 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [
-                  Icon(Icons.tune, color: _fenetreActive ? color : orange, size: 20),
-                  const SizedBox(width: 8),
-                  const Text('Mode détection badge',
+                Row(
+                  children: [
+                    Icon(
+                      Icons.tune,
+                      color: _fenetreActive ? color : orange,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'Mode détection badge',
                       style: TextStyle(
-                          color: Colors.white70,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15)),
-                  const Spacer(),
-                  Switch(
-                    value: _fenetreActive,
-                    activeColor: color,
-                    inactiveThumbColor: orange,
-                    inactiveTrackColor: orange.withOpacity(0.3),
-                    onChanged: (v) {
-                      setState(() => _fenetreActive = v);
-                      _db.child('mangeoire/config/fenetre_active').set(v);
-                    },
-                  ),
-                ]),
+                        color: Colors.white70,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                      ),
+                    ),
+                    const Spacer(),
+                    Switch(
+                      value: _fenetreActive,
+                      activeThumbColor: color,
+                      inactiveThumbColor: orange,
+                      inactiveTrackColor: orange.withOpacity(0.3),
+                      onChanged: (v) {
+                        setState(() => _fenetreActive = v);
+                        _db.child('mangeoire/config/fenetre_active').set(v);
+                      },
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 6),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
@@ -1123,9 +1251,11 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
                                 max: 30,
                                 divisions: 29,
                                 label: '${_fenetreMin.round()} min',
-                                onChanged: (v) => setState(() => _fenetreMin = v),
+                                onChanged: (v) =>
+                                    setState(() => _fenetreMin = v),
                                 onChangeEnd: (v) {
-                                  _db.child('mangeoire/config/fenetre_minutes')
+                                  _db
+                                      .child('mangeoire/config/fenetre_minutes')
                                       .set(v.round());
                                 },
                               ),
@@ -1133,8 +1263,20 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: const [
-                                Text('1 min', style: TextStyle(color: Colors.white38, fontSize: 11)),
-                                Text('30 min', style: TextStyle(color: Colors.white38, fontSize: 11)),
+                                Text(
+                                  '1 min',
+                                  style: TextStyle(
+                                    color: Colors.white38,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                                Text(
+                                  '30 min',
+                                  style: TextStyle(
+                                    color: Colors.white38,
+                                    fontSize: 11,
+                                  ),
+                                ),
                               ],
                             ),
                           ],
@@ -1142,16 +1284,22 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
                       : Padding(
                           key: const ValueKey('libre'),
                           padding: const EdgeInsets.only(top: 4),
-                          child: Row(children: [
-                            Icon(Icons.all_inclusive, color: orange, size: 16),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                'Mode libre : badge valide n\'importe quand après l\'heure prévue',
-                                style: TextStyle(color: orange, fontSize: 12),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.all_inclusive,
+                                color: orange,
+                                size: 16,
                               ),
-                            ),
-                          ]),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  'Mode libre : badge valide n\'importe quand après l\'heure prévue',
+                                  style: TextStyle(color: orange, fontSize: 12),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                 ),
               ],
@@ -1159,11 +1307,14 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
           ),
 
           const SizedBox(height: 20),
-          const Text('   Repas programmés',
-              style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500)),
+          const Text(
+            '   Repas programmés',
+            style: TextStyle(
+              color: Colors.white54,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
           const SizedBox(height: 10),
 
           // ───────────────────────────────────────────────
@@ -1183,53 +1334,62 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
           else
             ...sorted.map((entry) {
               final uid = entry.key;
-              final r   = entry.value;
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1A2535),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                        color: Colors.white.withOpacity(0.06)),
-                  ),
-                  child: Row(children: [
+              final r = entry.value;
+              return Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1A2535),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.white.withOpacity(0.06)),
+                ),
+                child: Row(
+                  children: [
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: const Color(0xFF00C9A7).withOpacity(0.12),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(Icons.access_time,
-                          color: Color(0xFF00C9A7), size: 24),
+                      child: const Icon(
+                        Icons.access_time,
+                        color: Color(0xFF00C9A7),
+                        size: 24,
+                      ),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(r['heure'] as String,
-                              style: const TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white)),
                           Text(
-                              '${r['profilNom']}  •  ${r['quantite']}g',
-                              style: const TextStyle(
-                                  color: Colors.white54)),
+                            r['heure'] as String,
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            '${r['profilNom']}  •  ${r['quantite']}g',
+                            style: const TextStyle(color: Colors.white54),
+                          ),
                         ],
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete_outline,
-                          color: Colors.redAccent),
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        color: Colors.redAccent,
+                      ),
                       onPressed: () => _db
                           .child('mangeoire/planification/repas/$uid')
                           .remove(),
                     ),
-                  ]),
-                );
-              }).toList(),
+                  ],
+                ),
+              );
+            }),
 
           const SizedBox(height: 80), // espace pour le FAB
         ],
@@ -1239,8 +1399,10 @@ class _PlanificationScreenState extends State<PlanificationScreen> {
         backgroundColor: const Color(0xFF00C9A7),
         foregroundColor: Colors.black,
         icon: const Icon(Icons.add),
-        label: const Text('Ajouter',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        label: const Text(
+          'Ajouter',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
@@ -1269,8 +1431,10 @@ class _ProfilScreenState extends State<ProfilScreen> {
         return;
       }
       final data = e.snapshot.value as Map<dynamic, dynamic>;
-      setState(() =>
-          _profils = data.map((k, v) => MapEntry(k.toString(), v.toString())));
+      setState(
+        () =>
+            _profils = data.map((k, v) => MapEntry(k.toString(), v.toString())),
+      );
     });
 
     _db.child('mangeoire/capteurs/badge').onValue.listen((e) {
@@ -1282,24 +1446,30 @@ class _ProfilScreenState extends State<ProfilScreen> {
   void _ajouter() {
     final nomCtrl = TextEditingController();
     final uidCtrl = TextEditingController(
-        text: (_dernierBadge == "Aucun" || _dernierBadge.isEmpty)
-            ? ""
-            : _dernierBadge);
+      text: (_dernierBadge == "Aucun" || _dernierBadge.isEmpty)
+          ? ""
+          : _dernierBadge,
+    );
 
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: const Color(0xFF1A2535),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('🐱 Ajouter un chat',
-            style: TextStyle(color: Colors.white)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text(
+          '🐱 Ajouter un chat',
+          style: TextStyle(color: Colors.white),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             _inputField(ctrl: nomCtrl, label: 'Nom du chat', icon: Icons.pets),
             const SizedBox(height: 12),
-            _inputField(ctrl: uidCtrl, label: 'UID du badge RFID', icon: Icons.credit_card),
+            _inputField(
+              ctrl: uidCtrl,
+              label: 'UID du badge RFID',
+              icon: Icons.credit_card,
+            ),
             const SizedBox(height: 10),
             const Text(
               '💡 Astuce : passez le badge sur la mangeoire, le code s\'affichera automatiquement !',
@@ -1309,15 +1479,20 @@ class _ProfilScreenState extends State<ProfilScreen> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Annuler',
-                  style: TextStyle(color: Colors.white38))),
+            onPressed: () => Navigator.pop(context),
+            child: const Text(
+              'Annuler',
+              style: TextStyle(color: Colors.white38),
+            ),
+          ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00C9A7),
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10))),
+              backgroundColor: const Color(0xFF00C9A7),
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
             onPressed: () {
               if (nomCtrl.text.isNotEmpty && uidCtrl.text.isNotEmpty) {
                 _db
@@ -1326,18 +1501,21 @@ class _ProfilScreenState extends State<ProfilScreen> {
                 Navigator.pop(context);
               }
             },
-            child: const Text('Enregistrer',
-                style: TextStyle(fontWeight: FontWeight.bold)),
+            child: const Text(
+              'Enregistrer',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _inputField(
-      {required TextEditingController ctrl,
-      required String label,
-      required IconData icon}) {
+  Widget _inputField({
+    required TextEditingController ctrl,
+    required String label,
+    required IconData icon,
+  }) {
     return TextField(
       controller: ctrl,
       style: const TextStyle(color: Colors.white),
@@ -1362,17 +1540,20 @@ class _ProfilScreenState extends State<ProfilScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('🏷️ Profils RFID',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          '🏷️ Profils RFID',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: const Color(0xFF0F1923),
         surfaceTintColor: Colors.transparent,
       ),
       body: _profils.isEmpty
           ? const Center(
               child: Text(
-                  'Aucun chat enregistré.\nAppuyez sur + pour lier un badge.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white38, fontSize: 16)),
+                'Aucun chat enregistré.\nAppuyez sur + pour lier un badge.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white38, fontSize: 16),
+              ),
             )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
@@ -1383,43 +1564,55 @@ class _ProfilScreenState extends State<ProfilScreen> {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 12),
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF1A2535),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                        color: Colors.white.withOpacity(0.06)),
+                    border: Border.all(color: Colors.white.withOpacity(0.06)),
                   ),
-                  child: Row(children: [
-                    CircleAvatar(
-                      backgroundColor:
-                          const Color(0xFF00C9A7).withOpacity(0.15),
-                      child: const Icon(Icons.pets,
-                          color: Color(0xFF00C9A7)),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: const Color(
+                          0xFF00C9A7,
+                        ).withOpacity(0.15),
+                        child: const Icon(Icons.pets, color: Color(0xFF00C9A7)),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(nom,
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold)),
-                            Text('Badge : $uid',
-                                style: const TextStyle(
-                                    color: Colors.white38,
-                                    fontSize: 12)),
-                          ]),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.delete_outline,
-                          color: Colors.redAccent),
-                      onPressed: () =>
-                          _db.child('mangeoire/profils/$uid').remove(),
-                    ),
-                  ]),
+                            Text(
+                              nom,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              'Badge : $uid',
+                              style: const TextStyle(
+                                color: Colors.white38,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.redAccent,
+                        ),
+                        onPressed: () =>
+                            _db.child('mangeoire/profils/$uid').remove(),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
@@ -1428,8 +1621,10 @@ class _ProfilScreenState extends State<ProfilScreen> {
         backgroundColor: const Color(0xFF00C9A7),
         foregroundColor: Colors.black,
         icon: const Icon(Icons.add),
-        label: const Text('Ajouter une puce',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        label: const Text(
+          'Ajouter une puce',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
@@ -1457,32 +1652,32 @@ class _HistoriqueScreenState extends State<HistoriqueScreen> {
         .limitToLast(50)
         .onValue
         .listen((e) {
-      if (!mounted || e.snapshot.value == null) return;
-      try {
-        final data = e.snapshot.value as Map<dynamic, dynamic>;
-        final liste = data.values
-            .map((v) {
-              final m = v as Map<dynamic, dynamic>;
-              // timestamp peut être int ou double selon Firebase
-              final ts = (m['timestamp'] as num?)?.toInt() ?? 0;
-              return <String, dynamic>{
-                'dateHeure': m['dateHeure']?.toString() ?? '',
-                'type': m['type']?.toString() ?? '',
-                'profilNom': m['profilNom']?.toString() ?? '',
-                'quantite': (m['quantite'] as num?)?.toInt() ?? 0,
-                'message': m['message']?.toString() ?? '',
-                'timestamp': ts,
-              };
-            })
-            .toList()
-          ..sort((a, b) =>
-              (b['timestamp'] as int).compareTo(a['timestamp'] as int));
-        setState(() => _entrees = liste);
-      } catch (err) {
-        // Log sans crasher si la structure est inattendue
-        debugPrint('[Historique] Erreur lecture Firebase: $err');
-      }
-    }, onError: (_) {});
+          if (!mounted || e.snapshot.value == null) return;
+          try {
+            final data = e.snapshot.value as Map<dynamic, dynamic>;
+            final liste =
+                data.values.map((v) {
+                  final m = v as Map<dynamic, dynamic>;
+                  // timestamp peut être int ou double selon Firebase
+                  final ts = (m['timestamp'] as num?)?.toInt() ?? 0;
+                  return <String, dynamic>{
+                    'dateHeure': m['dateHeure']?.toString() ?? '',
+                    'type': m['type']?.toString() ?? '',
+                    'profilNom': m['profilNom']?.toString() ?? '',
+                    'quantite': (m['quantite'] as num?)?.toInt() ?? 0,
+                    'message': m['message']?.toString() ?? '',
+                    'timestamp': ts,
+                  };
+                }).toList()..sort(
+                  (a, b) =>
+                      (b['timestamp'] as int).compareTo(a['timestamp'] as int),
+                );
+            setState(() => _entrees = liste);
+          } catch (err) {
+            // Log sans crasher si la structure est inattendue
+            debugPrint('[Historique] Erreur lecture Firebase: $err');
+          }
+        }, onError: (_) {});
   }
 
   IconData _icon(String type) {
@@ -1519,37 +1714,50 @@ class _HistoriqueScreenState extends State<HistoriqueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('📋 Historique',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          '📋 Historique',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: const Color(0xFF0F1923),
         surfaceTintColor: Colors.transparent,
         actions: [
           IconButton(
-            icon: const Icon(Icons.delete_sweep_outlined,
-                color: Colors.redAccent),
+            icon: const Icon(
+              Icons.delete_sweep_outlined,
+              color: Colors.redAccent,
+            ),
             onPressed: () => showDialog(
               context: context,
               builder: (_) => AlertDialog(
                 backgroundColor: const Color(0xFF1A2535),
-                title: const Text('Effacer l\'historique',
-                    style: TextStyle(color: Colors.white)),
+                title: const Text(
+                  'Effacer l\'historique',
+                  style: TextStyle(color: Colors.white),
+                ),
                 content: const Text(
-                    'Supprimer toutes les entrées de l\'historique ?',
-                    style: TextStyle(color: Colors.white54)),
+                  'Supprimer toutes les entrées de l\'historique ?',
+                  style: TextStyle(color: Colors.white54),
+                ),
                 actions: [
                   TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Annuler',
-                          style: TextStyle(color: Colors.white38))),
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text(
+                      'Annuler',
+                      style: TextStyle(color: Colors.white38),
+                    ),
+                  ),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.redAccent),
+                      backgroundColor: Colors.redAccent,
+                    ),
                     onPressed: () {
                       _db.child('mangeoire/historique').remove();
                       Navigator.pop(context);
                     },
-                    child: const Text('Effacer',
-                        style: TextStyle(color: Colors.white)),
+                    child: const Text(
+                      'Effacer',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                 ],
               ),
@@ -1559,8 +1767,11 @@ class _HistoriqueScreenState extends State<HistoriqueScreen> {
       ),
       body: _entrees.isEmpty
           ? const Center(
-              child: Text('Aucun historique.',
-                  style: TextStyle(color: Colors.white38, fontSize: 16)))
+              child: Text(
+                'Aucun historique.',
+                style: TextStyle(color: Colors.white38, fontSize: 16),
+              ),
+            )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: _entrees.length,
@@ -1573,53 +1784,68 @@ class _HistoriqueScreenState extends State<HistoriqueScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFF1A2535),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                        color: Colors.white.withOpacity(0.05)),
+                    border: Border.all(color: Colors.white.withOpacity(0.05)),
                   ),
-                  child: Row(children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: color.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Icon(_icon(e['type'] as String),
-                          color: color, size: 20),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(e['message'] as String,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500)),
-                          const SizedBox(height: 2),
-                          Text(e['dateHeure'] as String,
-                              style: const TextStyle(
-                                  color: Colors.white38,
-                                  fontSize: 11)),
-                        ],
-                      ),
-                    ),
-                    if ((e['quantite'] as int) > 0)
+                  child: Row(
+                    children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: color.withOpacity(0.12),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Text('${e['quantite']}g',
-                            style: TextStyle(
-                                color: color,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold)),
+                        child: Icon(
+                          _icon(e['type'] as String),
+                          color: color,
+                          size: 20,
+                        ),
                       ),
-                  ]),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              e['message'] as String,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              e['dateHeure'] as String,
+                              style: const TextStyle(
+                                color: Colors.white38,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if ((e['quantite'] as int) > 0)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: color.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            '${e['quantite']}g',
+                            style: TextStyle(
+                              color: color,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 );
               },
             ),

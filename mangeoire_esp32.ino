@@ -138,10 +138,10 @@ void setup() {
   Firebase.RTDB.setBool(&fbData, "/mangeoire/commandes/inverser", false);
   Firebase.RTDB.setFloat(&fbData, "/mangeoire/capteurs/distance", 0.0);
 
-  if (!Firebase.RTDB.beginStream(&fbStream, "/mangeoire")) {
+  if (!Firebase.RTDB.beginStream(&fbStream, "/mangeoire/commandes")) {
     Serial.println("[Stream] Erreur démarrage: " + fbStream.errorReason());
   } else {
-    Serial.println("[Stream] ✅ Stream démarré sur /mangeoire");
+    Serial.println("[Stream] ✅ Stream démarré sur /mangeoire/commandes");
   }
   Firebase.RTDB.setStreamCallback(&fbStream, streamCallback, streamTimeoutCallback);
 
@@ -279,8 +279,8 @@ void initFirebase() {
   Firebase.begin(&config, &auth);
   Firebase.reconnectWiFi(true);
 
-  fbData.setResponseSize(4096);
-  fbStream.setResponseSize(4096);
+  fbData.setResponseSize(8192);
+  fbStream.setResponseSize(8192);
 
   // ✅ AUTHENTIFICATION ANONYME
   // Requiert : Firebase Console > Authentication > Sign-in method > Anonymous > Activer
@@ -451,6 +451,22 @@ void marquerRepasDistribue(String heure) {
 // VÉRIFICATION DU PLANNING (chaque 30s)
 // ============================================================
 void verifierPlanning() {
+  // ✅ Mettre à jour la configuration de la fenêtre de distribution
+  if (Firebase.RTDB.getBool(&fbData, "/mangeoire/config/fenetre_active")) {
+    bool nouvelleFenetreActive = fbData.boolData();
+    if (nouvelleFenetreActive != fenetreActive) {
+      fenetreActive = nouvelleFenetreActive;
+      Serial.printf("[Config] Fenêtre changée : %s\n", fenetreActive ? "ACTIVE" : "LIBRE");
+    }
+  }
+  if (Firebase.RTDB.getInt(&fbData, "/mangeoire/config/fenetre_minutes")) {
+    int nouvelleFenetreMin = fbData.intData();
+    if (nouvelleFenetreMin != fenetreMinutes && nouvelleFenetreMin >= 1 && nouvelleFenetreMin <= 60) {
+      fenetreMinutes = nouvelleFenetreMin;
+      Serial.printf("[Config] Fenêtre changée : ±%d minutes\n", fenetreMinutes);
+    }
+  }
+
   // Réinitialiser la liste des repas distribués à minuit
   unsigned long maintenant = millis();
   if (maintenant - tDernierReset > 86400000UL) { // 24h
@@ -589,9 +605,12 @@ void envoyerCommandeArduino(String commande, int timeoutMs = 5000) {
 
 void streamCallback(FirebaseStream data) {
   String path = data.dataPath();
+  Serial.print("\n[Stream] Event received on path: "); Serial.println(path);
+  Serial.print("[Stream] Data type: "); Serial.println(data.dataType());
+
 
   // --- Distribution manuelle ---
-  if (path == "/commandes/distribuer" && data.dataType() == "boolean" && data.boolData() == true) {
+  if (path == "/distribuer" && data.dataType() == "boolean" && data.boolData() == true) {
     if (!distributionEnCours) {
       int portions = 1;
       if (Firebase.RTDB.getInt(&fbData, "/mangeoire/commandes/portions")) {
@@ -604,7 +623,7 @@ void streamCallback(FirebaseStream data) {
   }
 
   // --- Test moteur ---
-  else if (path == "/commandes/test" && data.dataType() == "boolean" && data.boolData() == true) {
+  else if (path == "/test" && data.dataType() == "boolean" && data.boolData() == true) {
     if (!distributionEnCours) {
       distributionEnCours = true;
       Firebase.RTDB.setBool(&fbData, "/mangeoire/etat/distribution_en_cours", true);
@@ -616,7 +635,7 @@ void streamCallback(FirebaseStream data) {
   }
 
   // --- Inversion (déblocage) ---
-  else if (path == "/commandes/inverser" && data.dataType() == "boolean" && data.boolData() == true) {
+  else if (path == "/inverser" && data.dataType() == "boolean" && data.boolData() == true) {
     if (!distributionEnCours) {
       distributionEnCours = true;
       Firebase.RTDB.setBool(&fbData, "/mangeoire/etat/distribution_en_cours", true);
@@ -628,29 +647,11 @@ void streamCallback(FirebaseStream data) {
   }
 
   // --- Changement de vitesse ---
-  else if (path == "/commandes/vitesse" && data.dataType() == "int") {
+  else if (path == "/vitesse" && data.dataType() == "int") {
     int newSpeed = data.intData();
     if (newSpeed >= 500 && newSpeed <= 20000) {
       envoyerCommandeArduino("SPEED:" + String(newSpeed), 2000);
       Firebase.RTDB.setInt(&fbData, "/mangeoire/moteur/vitesse", newSpeed);
-    }
-  }
-
-  // --- ✅ NOUVEAU : Changement mode fenêtre depuis l'app ---
-  else if (path == "/config/fenetre_active") {
-    bool val = (data.dataType() == "boolean") ? data.boolData()
-                                              : (data.intData() != 0);
-    fenetreActive = val;
-    Serial.printf("[Config] Fenêtre badge : %s\n",
-                  fenetreActive ? "ACTIVE" : "LIBRE");
-  }
-
-  // --- ✅ NOUVEAU : Changement durée fenêtre depuis l'app ---
-  else if (path == "/config/fenetre_minutes" && data.dataType() == "int") {
-    int v = data.intData();
-    if (v >= 1 && v <= 60) {
-      fenetreMinutes = v;
-      Serial.printf("[Config] Fenêtre : ±%d minutes\n", fenetreMinutes);
     }
   }
 }
